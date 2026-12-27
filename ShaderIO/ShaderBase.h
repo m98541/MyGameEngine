@@ -8,6 +8,27 @@
 #include <EASTL/string.h>
 #include "../StringFormat/EASTLStringFormat.h"
 
+enum class RENDER_TARGET : uint8_t
+{
+	COLOR_BUFFER,
+	DEPTH_STENCIL_BUFFER
+};
+
+enum class POLYGON_FILL_MODE : uint8_t
+{
+	SOLID_FILL = 0,
+	WIRE_FRAME,
+	UNDEFINED = 0xFF,
+};
+
+enum class POLYGON_CULL_MODE : uint8_t
+{
+	BACK_FACE_CULL = 0,
+	FRONT_FACE_CULL,
+	FACE_CULL_NONE ,
+	UNDEFINED = 0xFF
+};
+
 enum class PRIMITIVE_TOPOLOGY : uint8_t
 {
 

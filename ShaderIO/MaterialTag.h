@@ -3,6 +3,7 @@
 #include <EASTL/string.h>
 #include <EASTL/vector.h>
 #include <EASTL/unordered_map.h>
+#include "../ShaderIO/MaterialTagIO.h"
 
 /*
 material Tag의 경우 

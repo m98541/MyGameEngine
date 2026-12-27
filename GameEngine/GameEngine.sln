@@ -11,6 +11,10 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ShaderIO", "..\ShaderIO\Sha
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "StringFormat", "..\StringFormat\StringFormat.vcxproj", "{AEEFCD36-9AF1-4376-89C6-6CA6BD899027}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Renderer", "..\Renderer\Renderer.vcxproj", "{A711503A-F019-4700-BF5F-75E8E754143E}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "RendererD3D11", "..\RendererD3D11\RendererD3D11.vcxproj", "{CE9A206B-081F-4582-920D-47BFA396163F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -51,6 +55,22 @@ Global
 		{AEEFCD36-9AF1-4376-89C6-6CA6BD899027}.Release|x64.Build.0 = Release|x64
 		{AEEFCD36-9AF1-4376-89C6-6CA6BD899027}.Release|x86.ActiveCfg = Release|Win32
 		{AEEFCD36-9AF1-4376-89C6-6CA6BD899027}.Release|x86.Build.0 = Release|Win32
+		{A711503A-F019-4700-BF5F-75E8E754143E}.Debug|x64.ActiveCfg = Debug|x64
+		{A711503A-F019-4700-BF5F-75E8E754143E}.Debug|x64.Build.0 = Debug|x64
+		{A711503A-F019-4700-BF5F-75E8E754143E}.Debug|x86.ActiveCfg = Debug|Win32
+		{A711503A-F019-4700-BF5F-75E8E754143E}.Debug|x86.Build.0 = Debug|Win32
+		{A711503A-F019-4700-BF5F-75E8E754143E}.Release|x64.ActiveCfg = Release|x64
+		{A711503A-F019-4700-BF5F-75E8E754143E}.Release|x64.Build.0 = Release|x64
+		{A711503A-F019-4700-BF5F-75E8E754143E}.Release|x86.ActiveCfg = Release|Win32
+		{A711503A-F019-4700-BF5F-75E8E754143E}.Release|x86.Build.0 = Release|Win32
+		{CE9A206B-081F-4582-920D-47BFA396163F}.Debug|x64.ActiveCfg = Debug|x64
+		{CE9A206B-081F-4582-920D-47BFA396163F}.Debug|x64.Build.0 = Debug|x64
+		{CE9A206B-081F-4582-920D-47BFA396163F}.Debug|x86.ActiveCfg = Debug|Win32
+		{CE9A206B-081F-4582-920D-47BFA396163F}.Debug|x86.Build.0 = Debug|Win32
+		{CE9A206B-081F-4582-920D-47BFA396163F}.Release|x64.ActiveCfg = Release|x64
+		{CE9A206B-081F-4582-920D-47BFA396163F}.Release|x64.Build.0 = Release|x64
+		{CE9A206B-081F-4582-920D-47BFA396163F}.Release|x86.ActiveCfg = Release|Win32
+		{CE9A206B-081F-4582-920D-47BFA396163F}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
