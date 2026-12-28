@@ -127,7 +127,7 @@ void RenderResourceManager::LoadResourceData(
 			m_materialTagIdxRenderPassIdxMap[tagTableIdx] = resourceTag.renderPassIdx;
 
 			resourceMaterialTagGroup.tagArray[tagGroupArrayIdx] = tagTableIdx;
-
+			
 			tagGroupArrayIdx++;
 			tagTableIdx++;
 		}
@@ -139,4 +139,74 @@ void RenderResourceManager::LoadResourceData(
 
 
 
+}
+
+const ShaderInfo RenderResourceManager::FAULT_SHADER_INFO = { 
+	"Fault_Shader",
+	PipeLineStage::FAULT,
+};
+
+
+const ShaderInfo& RenderResourceManager::GetShaderInfoResource(eastl::string tagId, PipeLineStage stage) const
+{
+	const auto& passIdx = m_materialTagIdRenderPassIdxMap.find(tagId);
+
+	const auto& renderPassInfo = m_renderPassTable[passIdx->second];
+
+	int stageIdx = static_cast<int>(stage);
+	if (renderPassInfo.validList[stageIdx])
+	{
+		return m_shaderResourceTable[renderPassInfo.pipelines[stageIdx]];
+	}
+	else
+	{
+		//비활성 파이프의 정보 반환 비활성 반환용 객체를 만들어야함
+		// => 해당 객체를 외부에서 받으면 경고를 발생시키거나 하는 방식으로 (비허용 상황) 
+		return FAULT_SHADER_INFO;
+	}
+
+	
+}
+
+const ShaderInfo& RenderResourceManager::GetShaderInfoResource(uint32_t tagIdx, PipeLineStage stage) const
+{
+	const auto& renderPassInfo = m_renderPassTable[tagIdx];
+
+	int stageIdx = static_cast<int>(stage);
+	if (renderPassInfo.validList[stageIdx])
+	{
+		return m_shaderResourceTable[renderPassInfo.pipelines[stageIdx]];
+	}
+	else
+	{
+		return FAULT_SHADER_INFO;
+	}
+	
+}
+
+const PassInputLayoutContext& RenderResourceManager::GetTagPassLayoutResource(eastl::string tagId) const
+{
+	const auto& passIdx = m_materialTagIdRenderPassIdxMap.find(tagId);
+
+	const auto& renderPassInfo = m_renderPassTable[passIdx->second];
+
+	return renderPassInfo.m_passInputContext;
+}
+
+const PassInputLayoutContext& RenderResourceManager::GetTagPassLayoutResource(uint32_t tagIdx) const
+{
+	const auto& renderPassInfo = m_renderPassTable[tagIdx];
+	return renderPassInfo.m_passInputContext;
+}
+
+const eastl::vector<uint32_t>& RenderResourceManager::GetMaterialTagIndices(eastl::string tagGroupId) const
+{
+	const auto& tagGroupIdx = m_materialTagGroupTagIdxMap.find(tagGroupId);
+	const ResourceMaterialTagGroup& tagGroup = m_tagGroupTable[tagGroupIdx->second];
+	return tagGroup.tagArray;
+}
+const eastl::vector<uint32_t>& RenderResourceManager::GetMaterialTagIndices(int tagGroupIdx) const
+{
+	const ResourceMaterialTagGroup& tagGroup = m_tagGroupTable[tagGroupIdx];
+	return tagGroup.tagArray;
 }

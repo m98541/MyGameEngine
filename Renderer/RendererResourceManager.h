@@ -36,32 +36,34 @@ class RenderResourceManager
 {
 public:
 
-
 	// 기존 툴킷 string 기반 key 구조 -> idx 키로 변경 렌더패스가 들고 있는 키는 idx 가 됨
 	void LoadResourceData(const char* materialTablePath, const char* renderPassTableFilePath, const char* shaderTableFilePath);
 	
 	//자원 호출 부 테그-렌더-쉐이더 정보 패스 
 	// 특정 테그의 특정 스테이지 정보를 통해 특정 렌더패스의 특정 쉐이더 정보를 받도록 설계
-	ShaderInfo GetShaderInfoResource(eastl::string tagId ,PipeLineStage stage);
-	ShaderInfo GetShaderInfoResource(uint32_t tagIdx, PipeLineStage stage);
+	const ShaderInfo& GetShaderInfoResource(eastl::string tagId ,PipeLineStage stage) const;
+	const ShaderInfo& GetShaderInfoResource(uint32_t tagIdx, PipeLineStage stage) const; 
 
+	// 특정 테그의 렌더 패스의 IA 정보 
+	const PassInputLayoutContext& GetTagPassLayoutResource(eastl::string tagId) const;
+	const PassInputLayoutContext& GetTagPassLayoutResource(uint32_t tagIdx) const;
+
+	//테그 정보 조회용 벡터
+	const eastl::vector<uint32_t>& GetMaterialTagIndices(eastl::string tagGroupId) const;
+	const eastl::vector<uint32_t>& GetMaterialTagIndices(int tagGroupIdx) const;
+
+
+	static constexpr const uint32_t INVAILD_PIPE = 0xFFFFFFFF;
+	static const ShaderInfo FAULT_SHADER_INFO;
+
+public: // 하드웨어 종속 매서드
 	//하드웨어 종속 바인딩 인덱스 호출 함수
 	virtual uint32_t GetShaderRenderBindingIdx(eastl::string tagId, PipeLineStage stage);
 	virtual uint32_t GetShaderRenderBindingIdx(uint32_t tagIdx, PipeLineStage stage);
 
-	// 특정 테그의 렌더 패스의 IA 정보 
-	PassInputLayoutContext GetTagPassLayoutResource(eastl::string tagId);
-	PassInputLayoutContext GetTagPassLayoutResource(uint32_t tagIdx);
-
-	//그룹 정보 호출 그룹 내 테그를 순회하는 read only 반복자를 주는게 좋아 보임 음..
-	eastl::vector<uint32_t>::const_iterator GetMaterialTagIdxIter(eastl::string tagGroupId) const;
-	eastl::vector<uint32_t>::const_iterator GetMaterialTagIdxIter(int tagGroupIdx) const;
-
-
-	
 private:
 
-	static constexpr const uint32_t INVAILD_PIPE = 0xFFFFFFFF;
+	
 	/*
 		여기서는 material tag 조회를 통한 어떤 렌더 패스를 사용하는지 정보까지의 정수 인덱싱 및 호출 까지의 지원
 		+ material 그룹 테이블 과 그룹 내 우선 순위 정도의 자원을 지원
@@ -76,10 +78,11 @@ private:
 		-> 이전 렌더 패스의 로드 과정에서 렌더 매니저에 실제 드라이버 바인딩 정보에 대한 테이블 생성해줘야 하는데 
 		이는 드라이버 종속 작업이라 계층 분리가 필요함 음.. 해당 기능 만들 때 고민(어떻게 분리하고 기능을 어떻게 추상화 시킬지) 필요
 	*/
-	eastl::unordered_map< eastl::string, int> m_materialTagIdRenderPassIdxMap;
-	eastl::unordered_map< int, int> m_materialTagIdxRenderPassIdxMap;
 
-	eastl::unordered_map< eastl::string, int> m_materialTagGroupTagIdxMap;
+	eastl::unordered_map< eastl::string, uint32_t> m_materialTagIdRenderPassIdxMap;
+	eastl::unordered_map< uint32_t, uint32_t> m_materialTagIdxRenderPassIdxMap;
+
+	eastl::unordered_map< eastl::string, uint32_t> m_materialTagGroupTagIdxMap;
 
 	eastl::vector<ShaderInfo> m_shaderResourceTable;
 	eastl::vector<ResourceRenderPassInfo> m_renderPassTable;

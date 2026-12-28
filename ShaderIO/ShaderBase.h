@@ -130,7 +130,10 @@ enum class PipeLineStage
 	Domain, // GLSL 기준 Tessellation Evaluation 
 	Geometry, 
 	Pixel ,// GLSL 기준 Fragment
-COUNT};
+COUNT,
+// 아래는 쉐이더의 특수 상태 단계를 표기하기 위해사용 0xFF 부터 아래로 내려 사용
+	FAULT = 0xFF,
+};
 
 inline size_t PipeLineStageCnt()
 {
