@@ -24,10 +24,19 @@
     <ClInclude Include="RenderObject.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
-    <ClInclude Include="RenderStateData.h">
+    <ClInclude Include="RenderState.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
     <ClInclude Include="RendererResourceManager.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderData.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderDesc.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderQueueState.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
   </ItemGroup>

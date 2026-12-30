@@ -123,7 +123,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="RenderStateData.h" />
+    <ClInclude Include="RenderData.h" />
+    <ClInclude Include="RenderDesc.h" />
+    <ClInclude Include="RenderQueueState.h" />
+    <ClInclude Include="RenderState.h" />
     <ClInclude Include="RendererManager.h" />
     <ClInclude Include="RendererResourceManager.h" />
     <ClInclude Include="RenderObject.h" />

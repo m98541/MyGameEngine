@@ -8,20 +8,20 @@
 #include <EASTL/string.h>
 #include "../StringFormat/EASTLStringFormat.h"
 
-enum class RENDER_TARGET : uint8_t
+enum class RENDER_TARGET : uint8_t // 큐 관리 
 {
 	COLOR_BUFFER,
 	DEPTH_STENCIL_BUFFER
 };
 
-enum class POLYGON_FILL_MODE : uint8_t
+enum class POLYGON_FILL_MODE : uint8_t // 매쉬 관리 
 {
 	SOLID_FILL = 0,
 	WIRE_FRAME,
 	UNDEFINED = 0xFF,
 };
 
-enum class POLYGON_CULL_MODE : uint8_t
+enum class POLYGON_CULL_MODE : uint8_t // 매쉬 관리 
 {
 	BACK_FACE_CULL = 0,
 	FRONT_FACE_CULL,
@@ -29,7 +29,7 @@ enum class POLYGON_CULL_MODE : uint8_t
 	UNDEFINED = 0xFF
 };
 
-enum class PRIMITIVE_TOPOLOGY : uint8_t
+enum class PRIMITIVE_TOPOLOGY : uint8_t // 매쉬 관리
 {
 
 	UNDEFINED = 0xFF,
@@ -74,7 +74,7 @@ enum class PRIMITIVE_TOPOLOGY : uint8_t
 	PATCH_LIST_CONTROL_POINT_32
 };
 
-enum class VARIABLE_CLASS : uint8_t
+enum class VARIABLE_CLASS : uint8_t // 개별 바인딩 요소 관리
 {
 	SCALAR = 0,
 	VECTOR,
